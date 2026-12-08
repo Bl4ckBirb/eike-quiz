@@ -1,0 +1,14 @@
+services:
+  pubquiz:
+    build: .
+    # Falls du nur das fertige Image nutzt, statt "build" ein "image:" setzen.
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - ADMIN_PASSWORD=Quizgott
+    # Hinweis fuer deinen Kumpel:
+    # Laeuft bei ihm ein Reverse Proxy (Traefik/Caddy/nginx) wie bei Mealie,
+    # dann statt "ports" die passenden Proxy-Labels/Configs setzen und
+    # WebSockets (Upgrade-Header) durchreichen, sonst bleibt das Quiz "haengen".
